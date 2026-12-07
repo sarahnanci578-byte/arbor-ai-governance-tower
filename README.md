@@ -20,9 +20,11 @@ and a tower tape through a persona-based dashboard.
 
 ## Run locally
 
-Requirements: Node.js 22.12 or newer and npm.
+Requirements: Git, Node.js 22.12 or newer, and npm.
 
 ```sh
+git clone https://github.com/sarahnanci578-byte/arbor-ai-governance-tower.git
+cd arbor-ai-governance-tower
 npm ci
 npm run dev
 ```
