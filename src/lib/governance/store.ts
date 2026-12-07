@@ -90,7 +90,12 @@ export const useGov = create<Gov>()(
       notice: null,
       focusAgentId: null,
       setPersona: (id) => set({ personaId: id, notice: null }),
-      setSection: (section) => set({ section, notice: null }),
+      setSection: (section) =>
+        set((state) => ({
+          section,
+          notice: null,
+          focusAgentId: section === "registry" ? state.focusAgentId : null,
+        })),
       openAgent: (id) => set({ section: "registry", focusAgentId: id, notice: null }),
       clearFocus: () => set({ focusAgentId: null }),
       dismissNotice: () => set({ notice: null }),

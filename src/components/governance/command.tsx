@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Kicker, Meter, Panel } from "@/components/governance/ui";
 import {
@@ -49,9 +49,6 @@ function Ring({ score }: { score: number }) {
 }
 
 function SpendChart({ rows }: { rows: { bu: string; spend: number }[] }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
-  if (!ready) return <div className="h-56" />;
   return (
     <div className="h-56 w-full">
       <ResponsiveContainer width="100%" height="100%">
