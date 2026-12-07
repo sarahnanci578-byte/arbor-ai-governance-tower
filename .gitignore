@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build and deployment output
+dist/
+.output/
+.vercel/
+.nitro/
+.tanstack/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local workspace instructions and launch helper
+/AGENTS.md
+/startup.sh
+/.node_modules.lock
+/.*/
+!/.github/
+!/.github/**
+
+# Local screenshots and generated artifacts
+/screenshots/
+/artifacts/
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
