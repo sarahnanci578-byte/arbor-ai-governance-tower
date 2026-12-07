@@ -38,13 +38,6 @@ export function RegistryView() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [proposing, setProposing] = useState(false);
 
-  useEffect(() => {
-    if (!focusAgentId) return;
-    setSelectedId(focusAgentId);
-    setProposing(false);
-    clearFocus();
-  }, [focusAgentId, clearFocus]);
-
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return agents.filter((agent) => {
@@ -55,7 +48,7 @@ export function RegistryView() {
     });
   }, [agents, query, status, tier]);
 
-  const selected = agents.find((agent) => agent.id === selectedId) ?? null;
+  const selected = agents.find((agent) => agent.id === (focusAgentId ?? selectedId)) ?? null;
 
   return (
     <div className="flex flex-col gap-5">
@@ -68,7 +61,14 @@ export function RegistryView() {
             {` ${personaById(personaId).name} is the actor on any change.`}
           </p>
         </div>
-        <Button variant="primary" onClick={() => { setProposing(true); setSelectedId(null); }}>
+        <Button
+          variant="primary"
+          onClick={() => {
+            clearFocus();
+            setProposing(true);
+            setSelectedId(null);
+          }}
+        >
           File a flight plan
         </Button>
       </div>
@@ -103,7 +103,11 @@ export function RegistryView() {
           <li key={agent.id}>
             <button
               type="button"
-              onClick={() => { setSelectedId(agent.id); setProposing(false); }}
+              onClick={() => {
+                clearFocus();
+                setSelectedId(agent.id);
+                setProposing(false);
+              }}
               className="w-full rounded-xl border border-line bg-surface p-4 text-left"
             >
               <div className="flex flex-wrap items-center gap-2">
@@ -123,7 +127,16 @@ export function RegistryView() {
         ) : null}
       </ul>
 
-      {selected ? <AgentSheet agent={selected} onClose={() => setSelectedId(null)} /> : null}
+      {selected ? (
+        <AgentSheet
+          key={JSON.stringify([selected.id, selected.owner, selected.deputy])}
+          agent={selected}
+          onClose={() => {
+            clearFocus();
+            setSelectedId(null);
+          }}
+        />
+      ) : null}
       {proposing ? <ProposeSheet onClose={() => setProposing(false)} /> : null}
     </div>
   );
@@ -203,12 +216,6 @@ function AgentSheet({ agent, onClose }: { agent: Agent; onClose: () => void }) {
   const persona = personaById(personaId);
   const spendRatio = agent.spendCap > 0 ? Math.min(1, agent.monthlySpend / agent.spendCap) : 0;
   const gateBlock = ownsOrSecond(persona, agent, "change runtime controls");
-
-  useEffect(() => {
-    setOwner(agent.owner === "Unregistered" ? "" : agent.owner);
-    setDeputy(agent.deputy === "—" ? "" : agent.deputy);
-    setError(null);
-  }, [agent.id, agent.owner, agent.deputy]);
 
   const run = (result: string | null) => setError(result);
 
